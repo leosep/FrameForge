@@ -17,7 +17,7 @@ FrameForge applies 25 documented, reversible Windows tweaks for gaming: fewer st
 
 - **Administrator rights required.** Windows will show a UAC prompt on launch — this is expected: most tweaks live under `HKLM` or need privileged commands.
 - **Create a restore point first.** The app offers to create one before applying (and verifies it worked). If creation fails, you'll be asked whether to continue without that safety net.
-- **Everything is reversible.** Original registry values go to `C:\ProgramData\FrameForge\backup.json`, command originals (power plans, services, Nagle, …) to `cmdbackup.json`. Use *Revert selected* / *Revert all*.
+- **Everything is reversible.** Original registry values go to `C:\ProgramData\FrameForge\backup.json`, command originals (power plans, services, Nagle, …) to `cmdbackup.json`, before anything is changed. Use *Revert selected* / *Revert all* (games included).
 - **Anticheat warning.** On the *Games* tab, *High CPU priority* (IFEO) is **off by default** — do NOT enable it for games with Vanguard, EAC, BattlEye or FACEIT.
 - **Laptops.** *Minimum processor state at 100%* raises heat and power draw — the app asks for confirmation on battery-powered PCs. Stay plugged in.
 - **The binary is not code-signed.** SmartScreen/antivirus may warn on first run. That is normal for an unsigned personal project.
@@ -38,7 +38,8 @@ On first launch, accept the UAC prompt. The *Optimize* tab shows your hardware a
 - **Games tab** — point FrameForge at a game's `.exe`: high-performance GPU preference, no fullscreen optimizations, optional High CPU priority. All per-game and reversible.
 - **GPU Guide tab** — vendor-specific panel settings (NVIDIA / AMD / Intel) plus shortcuts to Windows graphics settings, NVIDIA Panel, power options and Device Manager.
 - **About tab** — *Export/Import profile* (share your selection as JSON) and *Run self-test*.
-- **Self-test** (`FrameForge.exe --selftest` also works headless) exercises the engine against a temporary `HKCU\Software\FrameForgeTests` key and cleans up afterwards.
+- **Clean temp files + DNS** — deletes temp files older than 24 hours.
+- **Self-test** (`FrameForge.exe --selftest`; add `--quiet` for no dialogs: exit code 0 passed, 1 failed, 2 already running) exercises the engine against a temporary `HKCU\Software\FrameForgeTests` key and cleans up afterwards.
 - **Logs** live in `%ProgramData%\FrameForge\logs` (auto-rotated, 14 days).
 
 ### Uninstalling
@@ -66,7 +67,7 @@ Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download) and optionally
 build.bat
 ```
 
-This produces `publish\FrameForge.exe` (portable) and, with Inno installed, `dist\FrameForge-Setup.exe`. You can also open `src\FrameForge.sln` in Visual Studio 2022.
+This runs the tests and produces `dist\FrameForge.exe` (portable) and, with Inno installed, `dist\FrameForge-Setup.exe`. You can also open `src\FrameForge.sln` in Visual Studio 2022.
 
 Project layout:
 
@@ -74,6 +75,7 @@ Project layout:
 - `src/Engine.cs` — apply/revert with original-value backup, exit-code validation, post-apply verification.
 - `src/SystemInfo.cs` / `src/Guide.cs` — WMI hardware detection and vendor GPU guide.
 - `src/MainWindow.xaml(.cs)` — UI.
+- `tests/` — engine tests (`dotnet test tests\FrameForge.Tests.csproj`). They only touch a temporary folder and registry key.
 - `installer/setup.iss` — installer script (English + Spanish).
 
 ## Manual testing checklist (real Windows, ideally a VM or with a restore point)

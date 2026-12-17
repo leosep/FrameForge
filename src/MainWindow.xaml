@@ -62,8 +62,8 @@
           <Button Click="SelRec_Click" Content="Select recommended"/>
           <Button Click="SelAll_Click" Content="Select all"/>
           <Button Click="SelNone_Click" Content="Clear selection"/>
-          <Button Click="Restore_Click" Content="Create restore point"/>
-          <Button Click="Clean_Click" Content="Clean temp files + DNS"/>
+          <Button x:Name="BtnRestore" Click="Restore_Click" Content="Create restore point"/>
+          <Button x:Name="BtnClean" Click="Clean_Click" Content="Clean temp files + DNS"/>
         </StackPanel>
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
           <ItemsControl x:Name="TweakList">
@@ -101,8 +101,8 @@
         <CheckBox x:Name="ChkIfeo" Margin="0,0,0,10" Foreground="#E6EAF0" TextBlock.FontSize="12"
                   Content="High CPU priority (touches Image File Execution Options). Do NOT use with games that have anticheat (Vanguard, EAC, BattlEye, FACEIT)."/>
         <StackPanel Orientation="Horizontal">
-          <Button Style="{StaticResource Accent}" Margin="0,0,8,0" Click="GameApply_Click" Content="Optimize game"/>
-          <Button Click="GameRevert_Click" Content="Revert game"/>
+          <Button Style="{StaticResource Accent}" Margin="0,0,8,0" x:Name="BtnGameApply" Click="GameApply_Click" Content="Optimize game"/>
+          <Button x:Name="BtnGameRevert" Click="GameRevert_Click" Content="Revert game"/>
         </StackPanel>
         <Button HorizontalAlignment="Left" Click="GfxSettings_Click" Content="Open Windows “Graphics settings”"/>
       </StackPanel>
@@ -121,13 +121,13 @@
 
       <!-- ABOUT -->
       <StackPanel x:Name="P3" Visibility="Collapsed" MaxWidth="700" HorizontalAlignment="Left">
-        <TextBlock Text="FrameForge 1.0.2" FontSize="22" FontWeight="Bold"/>
+        <TextBlock x:Name="TxtVersion" Text="FrameForge" FontSize="22" FontWeight="Bold"/>
         <TextBlock Text="Creado por leandrosepulveda.com" Foreground="#00C27A" Margin="0,4,0,12"/>
         <TextBlock Style="{StaticResource Muted}" Text="All tweaks are real, documented, and reversible: FrameForge saves each registry key's original value (C:\ProgramData\FrameForge\backup.json) and the “Revert” button restores it. Still, create a restore point before applying changes. No software tweak magically multiplies FPS: the real benefit is fewer stutters, less latency, and more free resources for the game."/>
         <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
           <Button Margin="0,0,8,0" Click="Export_Click" Content="Export profile"/>
           <Button Margin="0,0,8,0" Click="Import_Click" Content="Import profile"/>
-          <Button Click="SelfTest_Click" Content="Run self-test"/>
+          <Button x:Name="BtnSelfTest" Click="SelfTest_Click" Content="Run self-test"/>
         </StackPanel>
       </StackPanel>
     </Grid>

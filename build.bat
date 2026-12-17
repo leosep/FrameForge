@@ -10,6 +10,12 @@ if errorlevel 1 (
   pause & exit /b 1
 )
 
+dotnet test tests\FrameForge.Tests.csproj
+if errorlevel 1 (
+  echo Tests FAILED. Nothing was built.
+  pause & exit /b 1
+)
+
 dotnet publish src\FrameForge.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 if errorlevel 1 (
   echo Build ERROR. Check the errors above.
@@ -20,6 +26,12 @@ if not exist "publish\FrameForge.exe" (
   pause & exit /b 1
 )
 echo Built: publish\FrameForge.exe
+if not exist dist mkdir dist
+copy /y publish\FrameForge.exe dist\FrameForge.exe >nul
+if errorlevel 1 (
+  echo ERROR: could not update dist\FrameForge.exe. Is it running?
+  pause & exit /b 1
+)
 
 set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
 if not exist "%ISCC%" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
